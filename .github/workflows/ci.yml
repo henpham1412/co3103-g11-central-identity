@@ -73,4 +73,7 @@ jobs:
         run: chmod +x mvnw
 
       - name: Run Maven build and tests
+        env:
+          # Keep the registration privacy evidence file active for the full test JVM.
+          LOGGING_FILE_NAME: target/registration-privacy.log
         run: ./mvnw --batch-mode --no-transfer-progress clean verify

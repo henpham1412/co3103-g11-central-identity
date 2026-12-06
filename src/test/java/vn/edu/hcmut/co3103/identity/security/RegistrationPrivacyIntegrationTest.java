@@ -63,7 +63,9 @@ class RegistrationPrivacyIntegrationTest {
         Path logFile = Path.of("target/registration-privacy.log");
         long logOffset = Files.size(logFile);
         int outputOffset = output.getAll().length();
-        assertThat(jdbc.queryForObject("show server_version_num", String.class)).isEqualTo("180006");
+        String expectedPostgres = System.getProperty("g11.test.postgres.server-version-num", "180006");
+        assertThat(expectedPostgres).isIn("180006", "180007");
+        assertThat(jdbc.queryForObject("show server_version_num", String.class)).isEqualTo(expectedPostgres);
         for (var setting : Map.of("log_error_verbosity", "terse", "log_statement", "none",
                 "log_min_error_statement", "panic", "log_parameter_max_length", "0",
                 "log_parameter_max_length_on_error", "0").entrySet()) {
